@@ -13,7 +13,12 @@ export default function AboutPage() {
     >
       <div className="max-w-7xl mx-auto">
         {/* Hero Section */}
-        <section className="relative min-h-screen w-full overflow-hidden flex items-center justify-center py-16 md:py-24">
+        <section className="relative min-h-screen w-full overflow-hidden flex items-center justify-center py-16 md:py-24"
+         style={{
+        background:
+          "linear-gradient(to bottom, #FBB5E7 0%, #FBB5E7 20%, #C4F9FF 100%)",
+      }}
+        >
           <div className="absolute inset-0 bg-[url('/images/aboutround.png')] bg-no-repeat bg-right-top bg-contain opacity-30 pointer-events-none"></div>
 
           <div className="relative z-10 container mx-auto flex flex-col md:flex-row items-center justify-between gap-8 px-4">
