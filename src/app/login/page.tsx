@@ -10,6 +10,8 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import PolicyModal from "@/components/Modals/PolicyModal";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
+import { googleLogin } from "@/services/auth/googleAuth";
+import { useSession } from "next-auth/react";
 
 // Define types for API responses
 interface AuthResponse {
@@ -72,6 +74,7 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+   const { data: session } = useSession();
 
   const router = useRouter();
   const {
@@ -90,6 +93,16 @@ const Login = () => {
       router.push("/");
     }
   }, [isAuthenticated, user, router]);
+  
+  useEffect(() => {
+    if (session?.user) {
+      googleLogin({
+        email: session.user.email!,
+        name: session.user.name!,
+        picture: session.user.image!,
+      });
+    }
+  }, [session]);
 
   // Handle OTP input
   const handleOtpChange = (element: HTMLInputElement, index: number) => {
@@ -838,7 +851,8 @@ const Login = () => {
         <div className="flex flex-col sm:flex-row justify-between gap-3">
           <button
             type="button"
-            onClick={handleGoogleLogin}
+            // onClick={handleGoogleLogin}
+               onClick={() => signIn("google")}
             className="flex cursor-pointer items-center justify-center gap-2 w-full border border-gray-300 py-3 rounded-lg hover:bg-gray-50 transition-all duration-300 text-sm md:text-base font-medium"
           >
             <FcGoogle size={20} />

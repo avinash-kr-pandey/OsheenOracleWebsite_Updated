@@ -1,7 +1,9 @@
 // LayoutWrapper.tsx
 "use client";
 
-import { usePathname } from "next/navigation"; // ❌ useRouter हटाएं
+import { usePathname } from "next/navigation";
+import { SessionProvider } from "next-auth/react";
+
 import HeroHeader from "@/components/Hero/HeroHeader";
 import Footer from "@/components/Footer/Footer";
 import { CartProvider } from "@/contexts/CartContext";
@@ -16,40 +18,40 @@ export default function LayoutWrapper({
 }) {
   const pathname = usePathname();
 
-  // Auth routes (login/register pages)
   const isAuthRoute =
     pathname === "/login" ||
     pathname === "/register" ||
     pathname === "/forgot-password" ||
     pathname === "/reset-password";
 
-  // Hide header/footer ONLY on auth pages
   const hideHeaderFooter = isAuthRoute;
 
   return (
-    <AuthProvider>
-      <CartProvider>
-        <WishlistProvider>
-          <div className="min-h-screen flex flex-col">
-            <Toaster
-              position="top-right"
-              toastOptions={{
-                duration: 2000, // ✅ 2 seconds
-                style: {
-                  background: "#363636",
-                  color: "#fff",
-                },
-              }}
-            />
+    <SessionProvider>
+      <AuthProvider>
+        <CartProvider>
+          <WishlistProvider>
+            <div className="min-h-screen flex flex-col">
+              <Toaster
+                position="top-right"
+                toastOptions={{
+                  duration: 2000,
+                  style: {
+                    background: "#363636",
+                    color: "#fff",
+                  },
+                }}
+              />
 
-            {!hideHeaderFooter && <HeroHeader />}
+              {!hideHeaderFooter && <HeroHeader />}
 
-            <main className="flex-1">{children}</main>
+              <main className="flex-1">{children}</main>
 
-            {!hideHeaderFooter && <Footer />}
-          </div>
-        </WishlistProvider>
-      </CartProvider>
-    </AuthProvider>
+              {!hideHeaderFooter && <Footer />}
+            </div>
+          </WishlistProvider>
+        </CartProvider>
+      </AuthProvider>
+    </SessionProvider>
   );
 }
