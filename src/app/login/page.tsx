@@ -11,7 +11,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import PolicyModal from "@/components/Modals/PolicyModal";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import { googleLogin } from "@/services/auth/googleAuth";
-import { useSession } from "next-auth/react";
+import { useSession, signIn } from "next-auth/react";
 
 // Define types for API responses
 interface AuthResponse {
